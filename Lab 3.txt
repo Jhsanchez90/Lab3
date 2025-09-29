@@ -1,0 +1,99 @@
+Today's lab will show you how to build a clone of the game Breakout.
+
+1. Clone the labs to your machine.
+   You will be working in Lab3, but you will need to copy the Blank Game from lab 1 into your directory.
+  
+   
+2. Copy the contents of the "Game Files" folder to "Lab 3\My Game".  Replace any existing files.
+   
+3. Copy the contents of the "Media Files" folder to "Lab 3\Media". Replace anyexisting files.
+
+4. Open up the Solution file from "Lab 3" in Visual Studio.
+
+5. Open Common.cpp in the editor. Delete the definitions of
+   m_eDownSnd and m_eUpSnd. Replace them with the line 
+   
+   bool CCommon::m_bBallInPlay = false;
+
+6. In Common.h, delete the declarations of m_eDownSnd and m_eUpSnd and  
+   replace them with the line 
+   
+   static bool m_bBallInPlay; ///< Whether there's a ball in play.
+
+7. In GameDefines.h, delete the eSpriteType enumeration.
+
+   Replace it with
+   
+   enum class eSprite : UINT {
+       Background, ...
+       Size // MUST BE LAST
+   };  //eSprite
+
+   The sprites you'll be using will be Background, Brick, Ball, and Paddle.  You'll find these in the Media Files/Images folder.
+   
+   Throughout the code, you will want to replace the old sprite names with these new enumerations.  For example, BACKGROUND should
+   become eSprite::Background.
+   
+   I don't guarantee this is an exhaustive list, but here are some places you need to update:
+		CreateObjects.
+		KeyboardHandler
+		RenderFrame
+		CObject::move
+		CObjectManager::BroadPhase
+		CObjectManager::NarrowPhase
+		CRenderer::LoadImages
+
+8. In Renderer.cpp, update the loading code to use the correct list of sprites.  (Background, Brick, Ball, Paddle).
+
+   
+9. In SndList.h, replace all the sounds with a new enumeration:
+     enum class eSound : UINT {
+         Beep, ...
+         Size  // MUST BE LAST
+     }; // eSound
+
+    You'll find the sound files in the Media Files/Sounds folder, but beware!  The XML will be using different names for these sounds, so get
+    the Enum names from the sound names in the XML.
+
+    You'll want to add a CGame::LoadSounds() as you have done in previous projects.
+	These should load sounds using the enumerations and the sound names.
+	You'll need to add this routine to Game.h as well.
+	
+    Go through the code and change any sound calls to use the new enumerations.  These look like:
+	 m_pAudio->play(LAUNCH_SOUND);
+    and should look like:
+         m_pAudio->play(eSound::Launch);
+
+    Visual Studio will help you find these (one way or another).  But here are some places to look:
+	     KeyboardHandler
+		 CObject::move
+		 CObjectManager::BroadPhase
+		 CObjectManager::NarrowPhase
+
+10. Look for any eSpriteType and convert them to eSprite.
+    Switches should not be using sprite indexes, instead convert the sprites
+	to integers.  There is an example of this in Object.cpp
+	
+11. Compile your game in Release mode. If it doesn't compile, check that
+    you followed the steps described above EXACTLY before calling on
+    attendant for help.
+
+12. Run your game. Use the space bar to launch a ball
+    and the left and right arrow keys to move the paddle. If you don't
+    hear any sounds, check that the sound bar under the monitor is
+    powered up and that the volume is up, and check that the sound 
+    isn't muted or turned down on the computer also.
+
+13. Commit the changes to your personal repository with the comment
+    "Lab 3 completed."
+
+14. Show the lab attendant your working game and the contents of your
+    "Lab 3" folder so that he can very that you committed it correctly.
+
+
+
+    
+
+
+
+
